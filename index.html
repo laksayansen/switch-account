@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Switch Account</title>
+  <link rel="icon" href="images/avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/space.css">
+  <link rel="stylesheet" href="css/apps.css">
+</head>
+<body>
+
+<!-- ======================= ICONS (drawn once, reused with <use>) ======================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- iOS status bar -->
+  <symbol id="sb-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></symbol>
+  <symbol id="sb-wifi" viewBox="0 0 16 12"><path d="M1.2 4.4a9.6 9.6 0 0 1 13.6 0M3.8 7a5.9 5.9 0 0 1 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 11.5 5.9 9.4a3 3 0 0 1 4.2 0z" fill="currentColor"/></symbol>
+  <symbol id="sb-battery" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></symbol>
+
+  <!-- Outline icons (Instagram, X, LinkedIn actions) -->
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6.2v-6.3H9.2V21H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-reels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5" stroke="currentColor" stroke-width="2"/><path d="m10 12 5 3-5 3z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-tagged" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.8 19a5.6 5.6 0 0 1 10.4 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.6 4.6 0 0 1 8.2 4.8c1.7 0 3 .9 3.8 2.2.8-1.3 2.1-2.2 3.8-2.2a4.6 4.6 0 0 1 4.7 4.7c0 6-8.5 11-8.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.6 4.6 0 0 1 8.2 4.8c1.7 0 3 .9 3.8 2.2.8-1.3 2.1-2.2 3.8-2.2a4.6 4.6 0 0 1 4.7 4.7c0 6-8.5 11-8.5 11z" fill="currentColor"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.7 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.8l1.7-4.7a8.6 8.6 0 1 1 16-4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3 3 10.2l7.3 3.5L21.5 3zM10.3 13.7l3.5 7.3L21.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5.2L5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
+  <symbol id="i-person-add" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20.5a7 7 0 0 1 14 0M19.5 7v6M16.5 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-back-arrow" viewBox="0 0 24 24"><path d="M20 12H4m6-6.5L3.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4.5L4 17h16l-2-3.5V9a6 6 0 0 0-6-6zM9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-more-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.5 3.5c-7 0-12.5 4.4-13.5 11L5 20l5.5-2.2c6.4-1.2 10-7.4 10-14.3zM7.5 16.5 14 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-repost" viewBox="0 0 24 24"><path d="M4.5 10V8a2.5 2.5 0 0 1 2.5-2.5h12l-3-3M19.5 14v2a2.5 2.5 0 0 1-2.5 2.5H5l3 3M19 5.5l-3 3M5 18.5l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-views" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V5M15 20v-9M20 20V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-share-up" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M4.5 14v4.5A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7.5 10.5V21H3.5V10.5zM7.5 10.5l3.8-7.2a2 2 0 0 1 3.6 1.6l-1.1 4.6h5.7a2 2 0 0 1 2 2.4l-1.4 7.4a2 2 0 0 1-2 1.7H7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8zM19 15c.3 2.1 1.4 3.2 3.5 3.5-2.1.3-3.2 1.4-3.5 3.5-.3-2.1-1.4-3.2-3.5-3.5 2.1-.3 3.2-1.4 3.5-3.5z" fill="currentColor"/></symbol>
+
+  <!-- Filled icons (LinkedIn nav, notifications) -->
+  <symbol id="f-home" viewBox="0 0 24 24"><path d="M12 2.5 1.5 11h3v10.5h6v-6.5h3v6.5h6V11h3z" fill="currentColor"/></symbol>
+  <symbol id="f-people" viewBox="0 0 24 24"><circle cx="8" cy="7.5" r="3.6" fill="currentColor"/><circle cx="17" cy="8.5" r="3" fill="currentColor"/><path d="M1.5 20a6.5 6.5 0 0 1 13 0zM15 20a6.3 6.3 0 0 0-1.6-4.3A5 5 0 0 1 22.5 19v1z" fill="currentColor"/></symbol>
+  <symbol id="f-case" viewBox="0 0 24 24"><path d="M9 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1h5a2 2 0 0 1 2 2v4H2V7a2 2 0 0 1 2-2zm2 0h2V4h-2zM2 13h20v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="currentColor"/></symbol>
+  <symbol id="f-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor"/></symbol>
+  <symbol id="f-bell" viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5v5L3.5 17v1.5h17V17l-2-3.5v-5A6.5 6.5 0 0 0 12 2zM9.3 20a2.7 2.7 0 0 0 5.4 0z" fill="currentColor"/></symbol>
+  <symbol id="f-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+</svg>
+
+
+<!-- ======================= THE SPACE ======================= -->
+<!-- One background layer per state. JS fades between them. -->
+<div class="bg" id="bg-space"></div>
+<div class="bg" id="bg-linkedin"></div>
+<div class="bg" id="bg-instagram"></div>
+<div class="bg" id="bg-x"></div>
+
+<!-- Wave tiles, drawn with canvas and bent like a fisheye lens -->
+<canvas id="tiles"></canvas>
+
+<main id="stage">
+
+  <!-- =============== 1. LINKEDIN  (iPad, landscape) =============== -->
+  <div class="device ipad-land intro" id="dev-linkedin">
+    <div class="float">
+      <div class="frame">
+        <div class="screen li">
+          <div class="statusbar ipad"><span>9:41&nbsp;&nbsp;Mon Dec 7</span><span class="sb-icons"><svg class="sb-wifi"><use href="#sb-wifi"/></svg>100%<svg class="sb-batt"><use href="#sb-battery"/></svg></span></div>
+
+          <header class="li-nav">
+            <div class="li-search"><svg><use href="#i-search"/></svg>Search</div>
+            <nav class="li-tabs">
+              <span class="on"><svg><use href="#f-home"/></svg>Home</span>
+              <span><svg><use href="#f-people"/></svg>My Network</span>
+              <span><svg><use href="#f-case"/></svg>Jobs</span>
+              <span><svg><use href="#f-chat"/></svg><i class="li-badge">1</i>Messaging</span>
+              <span><svg><use href="#f-bell"/></svg><i class="li-badge">3</i>Notifications</span>
+              <span><img class="li-me" src="images/avatar.jpg" alt="">Me</span>
+            </nav>
+          </header>
+
+          <div class="li-body">
+            <aside class="li-left">
+              <div class="li-card li-profile">
+                <div class="li-banner"></div>
+                <div class="li-avatar"><img src="images/avatar.jpg" alt=""><span>#OPENTOWORK</span></div>
+                <h3>Laksa Fadhil Yansen</h3>
+                <p class="li-headline">Applied Statistics &amp; CCIT @ University of Toronto | Research Club Lead | Data storyteller</p>
+                <p class="li-loc">Mississauga, Ontario</p>
+                <div class="li-stats">
+                  <p>Profile viewers <b>128</b></p>
+                  <p>Post impressions <b>2,041</b></p>
+                </div>
+                <p class="li-saved">Saved items</p>
+              </div>
+            </aside>
+
+            <section class="li-center" id="liCenter">
+              <div class="li-card li-start">
+                <div class="li-start-row">
+                  <img src="images/avatar.jpg" alt="">
+                  <button type="button" class="li-start-btn" id="liStart">Start a post</button>
+                </div>
+                <div class="li-start-actions">
+                  <span><i class="li-ic green"></i>Video</span>
+                  <span><i class="li-ic blue"></i>Photo</span>
+                  <span><i class="li-ic orange"></i>Write article</span>
+                </div>
+              </div>
+              <div class="li-sort"><hr><span>Sort by: <b>Top</b></span></div>
+              <div id="liFeed">
+                <article class="li-card li-post">
+                  <div class="li-post-head"><img src="images/avatar.jpg" alt=""><div><b>Laksa Fadhil Yansen</b> <span class="li-you">• You</span><p>Applied Statistics &amp; CCIT @ UofT | Research Club Lead</p><p>2d • <svg class="li-globe"><use href="#i-globe"/></svg></p></div></div>
+                  <p class="li-post-body">What 6 a.m. badminton in Bengkulu taught me about leadership 🏸
+
+1. Show up before the sun does.
+2. The shuttle doesn't care about your title.
+3. Always rotate who serves.
+
+Agree? Let me know below 👇</p>
+                  <div class="li-reacts"><span class="li-rx"><i class="a"></i><i class="b"></i><i class="c"></i></span>Nadia Rahma and 247 others<span class="li-rx-right">12 comments • 3 reposts</span></div>
+                  <div class="li-actions"><span><svg><use href="#i-thumb"/></svg>Like</span><span><svg><use href="#i-comment"/></svg>Comment</span><span><svg><use href="#i-repost"/></svg>Repost</span><span><svg><use href="#i-send"/></svg>Send</span></div>
+                </article>
+                <article class="li-card li-post">
+                  <div class="li-post-head"><img src="images/avatar.jpg" alt=""><div><b>Laksa Fadhil Yansen</b> <span class="li-you">• You</span><p>Applied Statistics &amp; CCIT @ UofT | Research Club Lead</p><p>1w • <svg class="li-globe"><use href="#i-globe"/></svg></p></div></div>
+                  <p class="li-post-body">Humbled to share that I survived another finals season. Grateful for every late night, every iced latte, and every p-value that was almost significant. #GrowthMindset #Statistics</p>
+                  <div class="li-reacts"><span class="li-rx"><i class="a"></i><i class="b"></i></span>Rafi Pratama and 130 others<span class="li-rx-right">8 comments</span></div>
+                  <div class="li-actions"><span><svg><use href="#i-thumb"/></svg>Like</span><span><svg><use href="#i-comment"/></svg>Comment</span><span><svg><use href="#i-repost"/></svg>Repost</span><span><svg><use href="#i-send"/></svg>Send</span></div>
+                </article>
+              </div>
+            </section>
+
+            <aside class="li-right">
+              <div class="li-card li-news">
+                <h4>Trending now</h4>
+                <ul>
+                  <li><b>Why climbing gyms are the new networking events</b><span>2h ago • 4,312 readers</span></li>
+                  <li><b>Gen Z grads head home after studying abroad</b><span>5h ago • 9,870 readers</span></li>
+                  <li><b>Data skills top this year's most wanted list</b><span>1d ago • 22,104 readers</span></li>
+                  <li><b>The home-barista boom, explained</b><span>1d ago • 3,055 readers</span></li>
+                  <li><b>Is "open to work" the new LinkedIn green?</b><span>2d ago • 1,208 readers</span></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+
+          <!-- "Create a post" dialog -->
+          <div class="li-modal" id="liModal">
+            <div class="li-dialog">
+              <div class="li-dialog-head">
+                <img src="images/avatar.jpg" alt="">
+                <div><b>Laksa Fadhil Yansen</b><p>Post to Anyone</p></div>
+                <button type="button" class="li-x" id="liClose"><svg><use href="#i-close"/></svg></button>
+              </div>
+              <textarea id="liText" placeholder="What do you want to talk about?"></textarea>
+              <div class="li-ai">
+                <p class="li-ai-label"><svg><use href="#i-sparkle"/></svg>Rewrite with AI <span>On</span></p>
+                <p class="li-ai-text" id="liPolished"></p>
+              </div>
+              <div class="li-try">
+                <span>Try:</span>
+                <button type="button" class="li-chip">I'm exhausted</button>
+                <button type="button" class="li-chip">I failed my midterm</button>
+                <button type="button" class="li-chip">I miss home</button>
+                <button type="button" class="li-chip">I have no idea what I'm doing</button>
+              </div>
+              <div class="li-dialog-foot">
+                <span class="li-tools"><svg><use href="#i-smile"/></svg><svg><use href="#i-image"/></svg><svg><use href="#i-calendar"/></svg></span>
+                <button type="button" class="li-post-btn" id="liPost">Post</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-bar" id="home-linkedin"></div>
+        </div>
+      </div>
+      <div class="hit" id="hit-linkedin"></div>
+    </div>
+  </div>
+
+
+  <!-- =============== 2. INSTAGRAM, MAIN  (iPhone) =============== -->
+  <div class="device iphone intro" id="dev-instagram">
+    <div class="float">
+      <div class="frame">
+        <div class="screen ig">
+          <div class="island"></div>
+          <div class="statusbar"><span>9:41</span><span class="sb-icons"><svg class="sb-signal"><use href="#sb-signal"/></svg><svg class="sb-wifi"><use href="#sb-wifi"/></svg><svg class="sb-batt"><use href="#sb-battery"/></svg></span></div>
+          <div class="ig-app" id="ig-main"></div>
+          <div class="ig-postview" id="pv-main"></div>
+          <div class="home-bar" id="home-instagram"></div>
+        </div>
+      </div>
+      <div class="hit" id="hit-instagram"></div>
+    </div>
+  </div>
+
+
+  <!-- =============== 3. X  (iPad, portrait) =============== -->
+  <div class="device ipad-port intro" id="dev-x">
+    <div class="float">
+      <div class="frame">
+        <div class="screen xapp">
+          <div class="statusbar ipad light"><span>9:41&nbsp;&nbsp;Mon Dec 7</span><span class="sb-icons"><svg class="sb-wifi"><use href="#sb-wifi"/></svg>100%<svg class="sb-batt"><use href="#sb-battery"/></svg></span></div>
+          <div class="x-layout">
+            <nav class="x-rail">
+              <svg><use href="#i-home"/></svg>
+              <svg><use href="#i-search"/></svg>
+              <svg><use href="#i-bell"/></svg>
+              <svg><use href="#i-mail"/></svg>
+              <svg><use href="#i-bookmark"/></svg>
+              <svg class="on"><use href="#i-person"/></svg>
+              <svg><use href="#i-more-circle"/></svg>
+              <span class="x-fab"><svg><use href="#i-feather"/></svg></span>
+              <img class="x-rail-me" src="images/avatar.jpg" alt="">
+            </nav>
+            <main class="x-main">
+              <div class="x-top">
+                <svg><use href="#i-back-arrow"/></svg>
+                <div><b>me <svg class="x-lock"><use href="#i-lock"/></svg></b><span id="xCount">7 posts</span></div>
+              </div>
+              <div class="x-scroll">
+                <div class="x-banner"><img src="images/x-banner.jpg" alt=""></div>
+                <div class="x-profile">
+                  <img class="x-avatar" src="images/avatar.jpg" alt="">
+                  <span class="x-edit">Edit profile</span>
+                  <h2>me <svg class="x-lock"><use href="#i-lock"/></svg></h2>
+                  <p class="x-handle">@laksa_unsent</p>
+                  <p class="x-bio">drafts i never send. if you can read this, hi.</p>
+                  <p class="x-meta"><span><svg><use href="#i-location"/></svg>Toronto ↔ Bengkulu</span><span><svg><use href="#i-calendar"/></svg>Joined September 2024</span></p>
+                  <p class="x-follow"><b>0</b> Following&nbsp;&nbsp;&nbsp;<b>0</b> Followers</p>
+                  <p class="x-request"><b>Nadia</b> and 2 others requested to follow you</p>
+                </div>
+                <div class="x-tabs"><span class="on">Posts</span><span>Replies</span><span>Highlights</span><span>Media</span><span>Likes</span></div>
+                <div id="xTimeline"></div>
+              </div>
+            </main>
+          </div>
+
+          <div class="home-bar light" id="home-x"></div>
+        </div>
+      </div>
+      <div class="hit" id="hit-x"></div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Fisheye lens: vignette, CRT edge and scanlines on top of everything -->
+<div class="lens"></div>
+
+<!-- HUD -->
+<button type="button" class="help" id="helpBtn" aria-label="What is this?">?</button>
+<h1 class="site-title" id="siteTitle">Switch Account</h1>
+<p class="hint" id="hint">Tap a screen to open it</p>
+
+<!-- iOS notification banner -->
+<div class="ios-banner" id="banner">
+  <span class="nb-icon" id="bannerIcon"></span>
+  <span class="nb-text"><b id="bannerTitle">Instagram</b><span id="bannerMsg"></span></span>
+  <span class="nb-time">now</span>
+</div>
+
+<!-- iOS alert -->
+<div class="ios-alert-wrap" id="alert">
+  <div class="ios-alert">
+    <h3>Switch Account</h3>
+    <p>One person. Three accounts. The same friends follow every one of them.<br><br>Tap a screen to open it, or tap a notification. Tap the home bar at the bottom of a screen to come back.</p>
+    <button type="button" id="alertOk">OK</button>
+  </div>
+</div>
+
+<script src="js/linkedin.js"></script>
+<script src="js/instagram.js"></script>
+<script src="js/x.js"></script>
+<script src="js/space.js"></script>
+</body>
+</html>
