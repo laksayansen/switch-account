@@ -13,73 +13,65 @@
 </head>
 <body>
 
-<!-- ======================= ICONS (drawn once, reused with <use>) ======================= -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- iOS status bar -->
+  <!-- iOS status bar from google. -->
   <symbol id="sb-signal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></symbol>
   <symbol id="sb-wifi" viewBox="0 0 16 12"><path d="M1.2 4.4a9.6 9.6 0 0 1 13.6 0M3.8 7a5.9 5.9 0 0 1 8.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 11.5 5.9 9.4a3 3 0 0 1 4.2 0z" fill="currentColor"/></symbol>
   <symbol id="sb-battery" viewBox="0 0 27 13"><rect x=".5" y=".5" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"/><path d="M24.5 4.5v4a2 2 0 0 0 0-4z" fill="currentColor" opacity=".45"/></symbol>
 
-  <!-- Outline icons (Instagram, X, LinkedIn actions) -->
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6.2v-6.3H9.2V21H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5.5 5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-reels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 8.5h18M8.5 3l3 5.5M14.5 3l3 5.5" stroke="currentColor" stroke-width="2"/><path d="m10 12 5 3-5 3z" fill="currentColor"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10.5" rx="2.5" fill="currentColor"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-tagged" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.8 19a5.6 5.6 0 0 1 10.4 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.6 4.6 0 0 1 8.2 4.8c1.7 0 3 .9 3.8 2.2.8-1.3 2.1-2.2 3.8-2.2a4.6 4.6 0 0 1 4.7 4.7c0 6-8.5 11-8.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5-8.5-11A4.6 4.6 0 0 1 8.2 4.8c1.7 0 3 .9 3.8 2.2.8-1.3 2.1-2.2 3.8-2.2a4.6 4.6 0 0 1 4.7 4.7c0 6-8.5 11-8.5 11z" fill="currentColor"/></symbol>
-  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.7 11.6a8.6 8.6 0 0 1-12.8 7.5L3 20.8l1.7-4.7a8.6 8.6 0 1 1 16-4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 3 3 10.2l7.3 3.5L21.5 3zM10.3 13.7l3.5 7.3L21.5 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5.2L5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></symbol>
-  <symbol id="i-person-add" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20.5a7 7 0 0 1 14 0M19.5 7v6M16.5 10h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-back-arrow" viewBox="0 0 24 24"><path d="M20 12H4m6-6.5L3.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-6 6v4.5L4 17h16l-2-3.5V9a6 6 0 0 0-6-6zM9.8 20a2.3 2.3 0 0 0 4.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-more-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/></symbol>
-  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.5 3.5c-7 0-12.5 4.4-13.5 11L5 20l5.5-2.2c6.4-1.2 10-7.4 10-14.3zM7.5 16.5 14 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-repost" viewBox="0 0 24 24"><path d="M4.5 10V8a2.5 2.5 0 0 1 2.5-2.5h12l-3-3M19.5 14v2a2.5 2.5 0 0 1-2.5 2.5H5l3 3M19 5.5l-3 3M5 18.5l3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-views" viewBox="0 0 24 24"><path d="M5 20v-7M10 20V5M15 20v-9M20 20V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-share-up" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M4.5 14v4.5A2.5 2.5 0 0 0 7 21h10a2.5 2.5 0 0 0 2.5-2.5V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.8" fill="currentColor"/><path d="m4 18 5-5 3.5 3.5L16 13l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.2" fill="currentColor"/><circle cx="15" cy="10" r="1.2" fill="currentColor"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
-  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
-  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M7.5 10.5V21H3.5V10.5zM7.5 10.5l3.8-7.2a2 2 0 0 1 3.6 1.6l-1.1 4.6h5.7a2 2 0 0 1 2 2.4l-1.4 7.4a2 2 0 0 1-2 1.7H7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
-  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2c.6 4.9 3.1 7.4 8 8-4.9.6-7.4 3.1-8 8-.6-4.9-3.1-7.4-8-8 4.9-.6 7.4-3.1 8-8zM19 15c.3 2.1 1.4 3.2 3.5 3.5-2.1.3-3.2 1.4-3.5 3.5-.3-2.1-1.4-3.2-3.5-3.5 2.1-.3 3.2-1.4 3.5-3.5z" fill="currentColor"/></symbol>
-
-  <!-- Filled icons (LinkedIn nav, notifications) -->
-  <symbol id="f-home" viewBox="0 0 24 24"><path d="M12 2.5 1.5 11h3v10.5h6v-6.5h3v6.5h6V11h3z" fill="currentColor"/></symbol>
-  <symbol id="f-people" viewBox="0 0 24 24"><circle cx="8" cy="7.5" r="3.6" fill="currentColor"/><circle cx="17" cy="8.5" r="3" fill="currentColor"/><path d="M1.5 20a6.5 6.5 0 0 1 13 0zM15 20a6.3 6.3 0 0 0-1.6-4.3A5 5 0 0 1 22.5 19v1z" fill="currentColor"/></symbol>
-  <symbol id="f-case" viewBox="0 0 24 24"><path d="M9 5V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1h5a2 2 0 0 1 2 2v4H2V7a2 2 0 0 1 2-2zm2 0h2V4h-2zM2 13h20v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="currentColor"/></symbol>
-  <symbol id="f-chat" viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9.5L4 22v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" fill="currentColor"/></symbol>
-  <symbol id="f-bell" viewBox="0 0 24 24"><path d="M12 2a6.5 6.5 0 0 0-6.5 6.5v5L3.5 17v1.5h17V17l-2-3.5v-5A6.5 6.5 0 0 0 12 2zM9.3 20a2.7 2.7 0 0 0 5.4 0z" fill="currentColor"/></symbol>
-  <symbol id="f-camera" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol>
+  <!-- Interface icons: Lucide (lucide.dev), ISC License. Full licence: LICENSE-lucide.txt.
+       Each <symbol> holds one Lucide icon's paths; <use href="#id"> stamps it anywhere. -->
+  <symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol><!-- lucide: house -->
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></g></symbol><!-- lucide: search -->
+  <symbol id="i-plus-square" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 12h8"/><path d="M12 8v8"/></g></symbol><!-- lucide: square-plus -->
+  <symbol id="i-reels" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></g></symbol><!-- lucide: clapperboard -->
+  <symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></g></symbol><!-- lucide: menu -->
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g></symbol><!-- lucide: chevron-down -->
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></g></symbol><!-- lucide: chevron-left -->
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g></symbol><!-- lucide: lock -->
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></g></symbol><!-- lucide: grid-3x3 -->
+  <symbol id="i-tagged" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2"/></g></symbol><!-- lucide: square-user -->
+  <symbol id="i-heart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></g></symbol><!-- lucide: heart -->
+  <symbol id="i-heart-fill" viewBox="0 0 24 24"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></g></symbol><!-- lucide: heart -->
+  <symbol id="i-comment" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></g></symbol><!-- lucide: message-circle -->
+  <symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"/><path d="M20.7 3.3 9.34 14.66"/></g></symbol><!-- lucide: send -->
+  <symbol id="i-bookmark" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></g></symbol><!-- lucide: bookmark -->
+  <symbol id="i-more" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></g></symbol><!-- lucide: ellipsis -->
+  <symbol id="i-person-add" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></g></symbol><!-- lucide: user-plus -->
+  <symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g></symbol><!-- lucide: x -->
+  <symbol id="i-back-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g></symbol><!-- lucide: arrow-left -->
+  <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></symbol><!-- lucide: bell -->
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></g></symbol><!-- lucide: mail -->
+  <symbol id="i-person" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></g></symbol><!-- lucide: user -->
+  <symbol id="i-more-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M17 12h.01"/><path d="M12 12h.01"/><path d="M7 12h.01"/></g></symbol><!-- lucide: circle-ellipsis -->
+  <symbol id="i-feather" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.086 18.412A2 2 0 0 1 12.67 19H5v-7.672a2 2 0 0 1 .586-1.414L11.75 3.75a6 6 0 1 1 8.49 8.49z"/><path d="M16 8 2 22"/><path d="M17.488 15H9"/></g></symbol><!-- lucide: feather -->
+  <symbol id="i-repost" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 3-3 3 3"/><path d="M13 18H7a2 2 0 0 1-2-2V6"/><path d="m22 15-3 3-3-3"/><path d="M11 6h6a2 2 0 0 1 2 2v10"/></g></symbol><!-- lucide: repeat-2 -->
+  <symbol id="i-views" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M12 21V3"/><path d="M19 21V9"/></g></symbol><!-- lucide: chart-no-axes-column -->
+  <symbol id="i-share-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/></g></symbol><!-- lucide: share -->
+  <symbol id="i-location" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g></symbol><!-- lucide: map-pin -->
+  <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></g></symbol><!-- lucide: calendar -->
+  <symbol id="i-image" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></g></symbol><!-- lucide: image -->
+  <symbol id="i-smile" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10V9"/><path d="M16.472 15a6 6 0 0 1-8.943 0"/><path d="M9 10V9"/><circle cx="12" cy="12" r="10"/></g></symbol><!-- lucide: smile -->
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></g></symbol><!-- lucide: list -->
+  <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></g></symbol><!-- lucide: globe -->
+  <symbol id="i-thumb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88"/><path d="M7 10v12"/></g></symbol><!-- lucide: thumbs-up -->
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></g></symbol><!-- lucide: sparkles -->
+  <symbol id="f-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g></symbol><!-- lucide: house -->
+  <symbol id="f-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></g></symbol><!-- lucide: users -->
+  <symbol id="f-case" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></g></symbol><!-- lucide: briefcase-business -->
+  <symbol id="f-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></g></symbol><!-- lucide: message-square -->
+  <symbol id="f-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></g></symbol><!-- lucide: bell -->
+  <symbol id="f-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></g></symbol><!-- lucide: camera -->
 </svg>
 
-
-<!-- ======================= THE SPACE ======================= -->
-<!-- One background layer per state. JS fades between them. -->
 <div class="bg" id="bg-space"></div>
 <div class="bg" id="bg-linkedin"></div>
 <div class="bg" id="bg-instagram"></div>
 <div class="bg" id="bg-x"></div>
 
-<!-- Wave tiles, drawn with canvas and bent like a fisheye lens -->
 <canvas id="tiles"></canvas>
 
 <main id="stage">
-
-  <!-- =============== 1. LINKEDIN  (iPad, landscape) =============== -->
   <div class="device ipad-land intro" id="dev-linkedin">
     <div class="float">
       <div class="frame">
@@ -104,7 +96,7 @@
                 <div class="li-banner"></div>
                 <div class="li-avatar"><img src="images/avatar.jpg" alt=""><span>#OPENTOWORK</span></div>
                 <h3>Laksa Fadhil Yansen</h3>
-                <p class="li-headline">Applied Statistics &amp; CCIT @ University of Toronto | Research Club Lead | Data storyteller</p>
+                <p class="li-headline">CS, Statistics &amp; CCIT | Data Science</p>
                 <p class="li-loc">Mississauga, Ontario</p>
                 <div class="li-stats">
                   <p>Profile viewers <b>128</b></p>
@@ -129,8 +121,8 @@
               <div class="li-sort"><hr><span>Sort by: <b>Top</b></span></div>
               <div id="liFeed">
                 <article class="li-card li-post">
-                  <div class="li-post-head"><img src="images/avatar.jpg" alt=""><div><b>Laksa Fadhil Yansen</b> <span class="li-you">• You</span><p>Applied Statistics &amp; CCIT @ UofT | Research Club Lead</p><p>2d • <svg class="li-globe"><use href="#i-globe"/></svg></p></div></div>
-                  <p class="li-post-body">What 6 a.m. badminton in Bengkulu taught me about leadership 🏸
+                  <div class="li-post-head"><img src="images/avatar.jpg" alt=""><div><b>Laksa Fadhil Yansen</b> <span class="li-you">• You</span><p>CS, Statistics &amp; CCIT @ UofT </p><p>2d • <svg class="li-globe"><use href="#i-globe"/></svg></p></div></div>
+                  <p class="li-post-body">What 6 a.m. badminton in Bengkulu taught me about leadership
 
 1. Show up before the sun does.
 2. The shuttle doesn't care about your title.
@@ -141,7 +133,7 @@ Agree? Let me know below 👇</p>
                   <div class="li-actions"><span><svg><use href="#i-thumb"/></svg>Like</span><span><svg><use href="#i-comment"/></svg>Comment</span><span><svg><use href="#i-repost"/></svg>Repost</span><span><svg><use href="#i-send"/></svg>Send</span></div>
                 </article>
                 <article class="li-card li-post">
-                  <div class="li-post-head"><img src="images/avatar.jpg" alt=""><div><b>Laksa Fadhil Yansen</b> <span class="li-you">• You</span><p>Applied Statistics &amp; CCIT @ UofT | Research Club Lead</p><p>1w • <svg class="li-globe"><use href="#i-globe"/></svg></p></div></div>
+                  <div class="li-post-head"><img src="images/avatar.jpg" alt=""><div><b>Laksa Fadhil Yansen</b> <span class="li-you">• You</span><p>CS, Statistics &amp; CCIT @ UofT</p><p>1w • <svg class="li-globe"><use href="#i-globe"/></svg></p></div></div>
                   <p class="li-post-body">Humbled to share that I survived another finals season. Grateful for every late night, every iced latte, and every p-value that was almost significant. #GrowthMindset #Statistics</p>
                   <div class="li-reacts"><span class="li-rx"><i class="a"></i><i class="b"></i></span>Rafi Pratama and 130 others<span class="li-rx-right">8 comments</span></div>
                   <div class="li-actions"><span><svg><use href="#i-thumb"/></svg>Like</span><span><svg><use href="#i-comment"/></svg>Comment</span><span><svg><use href="#i-repost"/></svg>Repost</span><span><svg><use href="#i-send"/></svg>Send</span></div>
@@ -163,7 +155,6 @@ Agree? Let me know below 👇</p>
             </aside>
           </div>
 
-          <!-- "Create a post" dialog -->
           <div class="li-modal" id="liModal">
             <div class="li-dialog">
               <div class="li-dialog-head">
@@ -197,8 +188,6 @@ Agree? Let me know below 👇</p>
     </div>
   </div>
 
-
-  <!-- =============== 2. INSTAGRAM, MAIN  (iPhone) =============== -->
   <div class="device iphone intro" id="dev-instagram">
     <div class="float">
       <div class="frame">
